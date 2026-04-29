@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Shopback Vietnam",
+  "description": "Detect supported Vietnam marketplace pages and help users track cashback.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Shopback Vietnam",
+    "default_popup": "dist/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "dist/background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.shopee.vn/*",
+        "https://*.lazada.vn/*",
+        "https://*.tiktok.com/*"
+      ],
+      "js": [
+        "dist/content/content.js"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://*.shopee.vn/*",
+    "https://*.lazada.vn/*",
+    "https://*.tiktok.com/*"
+  ],
+  "permissions": [
+    "storage",
+    "tabs"
+  ]
+}

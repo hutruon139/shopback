@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Platform {
+  SHOPEE
+  LAZADA
+  TIKTOK_SHOP
+  OTHER
+}
+
+enum TransactionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id             String          @id @default(uuid())
+  email          String?         @unique
+  phoneNumber    String?         @unique @map("phone_number")
+  googleId       String?         @unique @map("google_id")
+  password       String?
+  avatar         String?
+  walletBalance  Decimal         @default(0) @map("wallet_balance") @db.Decimal(12, 2)
+  totalCashback  Decimal         @default(0) @map("total_cashback") @db.Decimal(12, 2)
+  affiliateLinks AffiliateLink[]
+  transactions   Transaction[]
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model AffiliateLink {
+  id          String   @id @default(uuid())
+  originalUrl String   @map("original_url") @db.Text
+  shortUrl    String   @unique @map("short_url")
+  subId       String   @map("sub_id")
+  platform    Platform
+  user        User     @relation(fields: [subId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([subId])
+  @@index([platform])
+  @@map("affiliate_links")
+}
+
+model Transaction {
+  id             String            @id @default(uuid())
+  userId         String            @map("user_id")
+  orderId        String            @unique @map("order_id")
+  amount         Decimal           @db.Decimal(12, 2)
+  commission     Decimal           @db.Decimal(12, 2)
+  cashbackAmount Decimal           @map("cashback_amount") @db.Decimal(12, 2)
+  status         TransactionStatus @default(PENDING)
+  payoutDate     DateTime?         @map("payout_date")
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@index([status])
+  @@map("transactions")
+}

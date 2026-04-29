@@ -1,0 +1,28 @@
+{
+  "name": "shopback-vietnam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cashback monorepo for the Vietnam market.",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "extension",
+    "shared"
+  ],
+  "scripts": {
+    "build": "npm run build:shared && npm run build:backend && npm run build:frontend && npm run build:extension",
+    "build:backend": "npm run build -w backend",
+    "build:frontend": "npm run build -w frontend",
+    "build:extension": "npm run build -w extension",
+    "build:shared": "npm run build -w shared",
+    "dev:backend": "npm run start:dev -w backend",
+    "dev:frontend": "npm run start -w frontend",
+    "dev:extension": "npm run build:watch -w extension",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "npm run format --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

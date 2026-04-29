@@ -1,0 +1,17 @@
+---
+description: Chỉ định Tech Stack chính và quy tắc code cơ bản
+globs: **/*
+---
+# Tech Stack Context
+- Backend: NestJS (Node.js), sử dụng TypeScript. Ưu tiên sử dụng Dependency Injection và Module-based architecture.
+- Frontend: Angular (v17+), sử dụng Standalone Components và Signal để quản lý state.
+- Database: PostgreSQL (hoặc MySQL) dùng TypeORM/Prisma.
+- Extension: Chrome Extension Manifest V3.
+
+# Coding Standards
+- Luôn sử dụng TypeScript strict mode.
+- Backend: Cấu trúc DTO (Data Transfer Object) cho mọi request/response.
+- Frontend: Tách biệt logic vào Service, giao diện chỉ xử lý hiển thị.
+- AI Prompting: Trả lời ngắn gọn, tập trung vào code, không giải thích rườm rà trừ khi được hỏi.---
+alwaysApply: true
+---

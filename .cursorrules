@@ -1,0 +1,18 @@
+# Tech Stack Context
+- Backend: NestJS with TypeScript. Prefer dependency injection and module-based architecture.
+- Frontend: Angular v17+ with standalone components and signals for state.
+- Database: PostgreSQL or MySQL with TypeORM/Prisma when persistence is added.
+- Extension: Chrome Extension Manifest V3.
+
+# Coding Standards
+- Always use TypeScript strict mode.
+- Backend requests and responses should use DTOs.
+- Frontend components should focus on rendering; move logic into services.
+- Keep responses concise and focused on code unless more explanation is requested.
+
+# Affiliate And Cashback Rules
+- Validate Shopee, Lazada, and TikTok Shop links with regular expressions before generating affiliate links.
+- Every generated affiliate link must include `sub_id1` as the user id for reconciliation.
+- Commission is the amount paid by the marketplace.
+- Cashback is the amount returned to the user, usually 70-80% of commission.
+- Transaction statuses are `PENDING`, `APPROVED`, `REJECTED`, and `WITHDRAWN`.

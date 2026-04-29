@@ -1,0 +1,13 @@
+---
+description: Quy tắc xử lý logic Affiliate và Cashback
+globs: backend/src/**/*.service.ts
+---
+# Affiliate Workflow
+- Link Input: Luôn phải validate link từ Shopee, Lazada, TikTok Shop bằng Regex.
+- SubID Tracking: Mọi affiliate link tạo ra PHẢI kèm theo `sub_id1` là `userId` để đối soát sau này.
+- Cashback Calculation: 
+    - Commission: Tiền sàn trả cho mình.
+    - Cashback: Tiền mình trả lại cho User (thường là 70-80% của Commission).
+- Transaction Status: [PENDING, APPROVED, REJECTED, WITHDRAWN].---
+alwaysApply: true
+---
